@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
-      - name: Baixar arquivos do projeto
+      - name: Baixar arquivos
         uses: actions/checkout@v4
 
       - name: Instalar ferramentas
@@ -20,11 +20,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y live-build debootstrap squashfs-tools xorriso
 
-      - name: Configurar Fenix OS
-        run: sudo lb config
+      - name: Configurar Debian Bookworm
+        run: |
+          sudo sh auto/config
 
       - name: Compilar ISO
-        run: sudo lb build
+        run: |
+          sudo lb build
 
       - name: Publicar ISO
         uses: actions/upload-artifact@v4
