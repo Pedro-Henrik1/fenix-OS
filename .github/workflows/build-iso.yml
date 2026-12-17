@@ -7,26 +7,39 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    name: Compilar Fênix OS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
 
     steps:
       - name: Baixar arquivos
         uses: actions/checkout@v4
 
-      - name: Instalar ferramentas
+      - name: Preparar e compilar no Debian Bookworm
         run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso
-          sudo sed -i 's@${LB_PARENT_DISTRIBUTION}/Contents-@${LB_PARENT_DISTRIBUTION}/main/Contents-@g' /usr/lib/live/build/lb_chroot_linux-image
-      - name: Configurar Debian Bookworm
-        run: |
-          sudo sh auto/config
+          docker run --privileged --rm \
+            -v "$GITHUB_WORKSPACE:/build" \
+            -w /build \
+            debian:bookworm \
+            bash -euxo pipefail -c '
+              apt-get update
 
-      - name: Compilar ISO
-        run: |
-          sudo lb build
+              DEBIAN_FRONTEND=noninteractive apt-get install -y \
+                live-build \
+                debootstrap \
+                squashfs-tools \
+                xorriso \
+                ca-certificates
+
+              sh auto/config
+
+              lb build
+            '
 
       - name: Publicar ISO
         uses: actions/upload-artifact@v4
