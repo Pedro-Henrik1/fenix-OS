@@ -1,0 +1,34 @@
+# Desktop e utilitários
+task-xfce-desktop
+xfce4
+xfce4-goodies
+lightdm
+lightdm-gtk-greeter
+thunar
+thunar-archive-plugin
+firefox-esr
+network-manager
+network-manager-gnome
+sudo
+synaptic
+gdebi
+fonts-liberation
+fonts-noto
+# Áudio, vídeo e ferramentas
+pipewire
+wireplumber
+pavucontrol
+gvfs
+gvfs-backends
+file-roller
+mousepad
+ristretto
+# Java para Minecraft Java (compatibilidade depende da versão do jogo)
+default-jre
+# Ferramentas de compatibilidade (Wine pode variar conforme arquitetura/repositórios)
+wine
+winetricks
+# Firmware e drivers livres
+firmware-linux
+firmware-linux-free
+firmware-misc-nonfree

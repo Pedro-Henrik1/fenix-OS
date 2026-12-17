@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+# Define identidade visual básica sem efeitos gráficos pesados.
+mkdir -p /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
+cat > /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xsettings" version="1.0">
+ <property name="Net" type="empty">
+  <property name="ThemeName" type="string" value="Adwaita"/>
+  <property name="IconThemeName" type="string" value="Adwaita"/>
+ </property>
+</channel>
+EOF
